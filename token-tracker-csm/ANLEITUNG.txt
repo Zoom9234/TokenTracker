@@ -1,0 +1,139 @@
+=====================================================================
+  TOKEN TRACKER - Anleitung fuer das CSM-Team
+  Praxisstudie Paula Eichin - SAP BTP Customer Success Management
+=====================================================================
+
+Vielen Dank fuers Mitmachen! Die Einrichtung dauert unter 2 Minuten.
+Du musst KEINE Dateien bearbeiten - das Programm fragt dich alles Noetige.
+
+
+---------------------------------------------------------------------
+  WAS DAS TOOL MACHT
+---------------------------------------------------------------------
+
+Claude Code speichert bei jeder Nutzung automatisch Protokolle auf
+deinem Rechner. Dieses Tool liest daraus NUR die Mengenangaben aus
+(Anzahl Tokens, Modellname, Kosten) und sendet sie alle 5 Minuten an
+ein zentrales Dashboard.
+
+WICHTIG: Es werden KEINE Gespraechsinhalte gelesen oder gesendet -
+nur Zahlen. Deine Chats bleiben vollstaendig privat.
+
+
+---------------------------------------------------------------------
+  VORAUSSETZUNG: Python 3
+---------------------------------------------------------------------
+
+Das Tool braucht Python 3.
+
+  - Pruefen (Mac):     Programm "Terminal" oeffnen, eingeben:  python3 --version
+  - Pruefen (Windows): "Eingabeaufforderung" oeffnen, eingeben: python --version
+
+Kommt eine Versionsnummer (z. B. "Python 3.11"), ist alles gut.
+Kommt ein Fehler, bitte Python 3 installieren:
+  - Windows: ueber das SAP Software Center oder https://www.python.org
+             (bei der Installation Haken bei "Add Python to PATH" setzen!)
+  - Mac:     ueber den SAP Self-Service oder https://www.python.org
+
+
+=====================================================================
+  EINRICHTUNG - MAC
+=====================================================================
+
+SCHRITT 1: Ordner entpacken
+  - Die erhaltene ZIP-Datei per Doppelklick entpacken.
+  - Es entsteht ein Ordner namens "token-tracker-csm".
+  - Am besten an einen festen Ort legen, z. B. in "Dokumente".
+    (Der Ordner muss dort bleiben - nicht spaeter loeschen.)
+
+SCHRITT 2: Start-Datei oeffnen
+  - Ordner "token-tracker-csm" oeffnen.
+  - Doppelklick auf die Datei:   setup_mac.command
+
+SCHRITT 3: Sicherheitshinweis von macOS bestaetigen
+  Beim ERSTEN Start blockiert macOS die Datei eventuell mit
+  "kann nicht geoeffnet werden, da der Entwickler nicht verifiziert
+  werden kann". Das ist normal. So umgehst du es:
+    a) Rechtsklick (oder Ctrl + Klick) auf setup_mac.command
+    b) im Menue auf "Oeffnen" klicken
+    c) im Dialog nochmal auf "Oeffnen" klicken
+  Ab dem zweiten Mal genuegt ein normaler Doppelklick.
+
+SCHRITT 4: E-Mail eingeben
+  - Es erscheint ein Fenster mit der Frage nach deiner SAP-E-Mail.
+  - Deine Adresse eintippen (z. B. max.mustermann@sap.com), OK.
+  - Fertig! Eine Bestaetigung erscheint. Das Tracking laeuft ab jetzt
+    automatisch im Hintergrund - auch nach dem Schliessen des Fensters.
+
+STOPPEN (Mac)
+  - Doppelklick auf   stop_mac.command
+  - Oder Rechner neu starten (dann bitte setup_mac.command erneut starten,
+    falls weitergetrackt werden soll).
+
+
+=====================================================================
+  EINRICHTUNG - WINDOWS
+=====================================================================
+
+SCHRITT 1: Ordner entpacken
+  - Rechtsklick auf die ZIP-Datei -> "Alle extrahieren..."
+  - Es entsteht ein Ordner "token-tracker-csm".
+  - An einen festen Ort legen, z. B. "Dokumente".
+    (Der Ordner muss dort bleiben - nicht spaeter loeschen.)
+
+SCHRITT 2: Start-Datei oeffnen
+  - Ordner "token-tracker-csm" oeffnen.
+  - Doppelklick auf die Datei:   setup_windows.bat
+
+SCHRITT 3: SmartScreen-Hinweis bestaetigen
+  Windows zeigt eventuell "Der Computer wurde durch Windows geschuetzt".
+  Das ist normal. So umgehst du es:
+    a) auf "Weitere Informationen" klicken
+    b) auf "Trotzdem ausfuehren" klicken
+
+SCHRITT 4: E-Mail eingeben
+  - Im schwarzen Fenster wirst du nach deiner SAP-E-Mail gefragt.
+  - Adresse eintippen (z. B. max.mustermann@sap.com), Enter.
+  - Fertig! Das Tracking laeuft ab jetzt automatisch im Hintergrund.
+  - Das Fenster kann geschlossen werden.
+
+STOPPEN (Windows)
+  - Task-Manager oeffnen (Strg + Umschalt + Esc)
+  - Reiter "Details", Prozess "pythonw.exe" (oder "python.exe") auswaehlen
+  - "Task beenden"
+  - Oder Rechner neu starten (dann bitte setup_windows.bat erneut starten,
+    falls weitergetrackt werden soll).
+
+
+=====================================================================
+  HAEUFIGE FRAGEN
+=====================================================================
+
+F: Muss ich die Datei ".env" oeffnen oder bearbeiten?
+A: Nein. Frueher war das noetig - jetzt fragt das Start-Programm alles
+   selbst ab. Die .env bitte einfach in Ruhe lassen.
+
+F: Sieht das Programm meine Chat-Inhalte?
+A: Nein. Nur Token-Mengen, Modellname, Zeitstempel und errechnete Kosten.
+
+F: Sehen meine Kolleginnen und Kollegen meinen Verbrauch?
+A: Nein. Nur die Studienleitung (Paula) hat Zugriff auf das Dashboard.
+
+F: Was, wenn ich meinen Laptop zuklappe oder ausschalte?
+A: Kein Problem. Solange der Rechner aus ist, entsteht kein Verbrauch.
+   Beim naechsten Start (Programm erneut oeffnen) werden alle
+   zwischenzeitlichen Daten automatisch nachgeholt.
+
+F: Woran sehe ich, dass es laeuft?
+A: Mac: im Terminal "pgrep -f watcher.py" - kommt eine Zahl, laeuft es.
+   Ein Protokoll liegt unter:  ~/token_tracker.log
+   Windows: im Task-Manager taucht "pythonw.exe" auf.
+
+F: Ich habe eine Fehlermeldung / es klappt nicht.
+A: Bitte den Text der Meldung an paula.eichin@sap.com schicken.
+
+
+=====================================================================
+  KONTAKT
+  paula.eichin@sap.com
+=====================================================================
